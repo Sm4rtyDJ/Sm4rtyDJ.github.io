@@ -136,6 +136,46 @@
     .contact svg { width: 1.3em; }
     .contact:hover { filter: brightness(1.08); }
     .contact:active { transform: translateY(3px); }
+    dialog {
+      width: min(26rem, 92vw);
+      padding: 2.5rem clamp(1rem, 5vw, 2rem) 1.5rem;
+      border: 1px solid #77dcff88;
+      border-radius: 1.75rem;
+      background: linear-gradient(#075887, #032047);
+      box-shadow: 0 1rem 4rem #00163088;
+      color: white;
+      text-align: center;
+    }
+    dialog::backdrop { background: #00142fbf; }
+    dialog h2 { margin: 0; font: 2rem/1.2 "Lilita One", sans-serif; }
+    dialog button {
+      min-height: 2.75rem;
+      border: none;
+      background: transparent;
+      color: #8dfff4;
+      font: inherit;
+      cursor: pointer;
+    }
+    dialog button:hover { color: white; }
+    .close {
+      position: absolute;
+      top: .5rem;
+      right: .5rem;
+      width: 2.75rem;
+      font-size: 1.75rem;
+    }
+    #address {
+      display: block;
+      margin: 1.5rem 0 .25rem;
+      padding: .75rem .4rem;
+      background: #00204588;
+      border-radius: .75rem;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+    #copy { text-decoration: underline; text-underline-offset: .2em; }
+    #feedback { margin: 0; font-size: .95rem; }
+    dialog .contact { margin: 1rem 0 .5rem; font-size: 1rem; }
     footer {
       padding-block: 1.25rem;
       color: #e0f5ff;
@@ -213,6 +253,17 @@
     </a>
   </main>
 
+  <dialog aria-labelledby="contact-title" closedby="any">
+    <form method="dialog">
+      <button class="close" aria-label="Lukk / Close">×</button>
+    </form>
+    <h2 id="contact-title" data-en="Contact us">Kontakt oss</h2>
+    <span id="address">davijohns.ns@gmail.com</span>
+    <button id="copy" type="button" data-en="Copy email address">Kopier e-postadresse</button>
+    <p id="feedback" role="status"></p>
+    <a class="contact" href="mailto:davijohns.ns@gmail.com?subject=Deep%20Sea%20Match" data-en="Open email app">Åpne e-postappen</a>
+  </dialog>
+
   <footer>
     <a href="mailto:davijohns.ns@gmail.com">davijohns.ns@gmail.com</a>
     <nav aria-label="Personvern / Privacy">
@@ -235,6 +286,32 @@
         for (const element of translations) element.textContent = element.dataset[button.lang];
       });
     }
+
+    const contact = document.querySelector("main .contact");
+    const dialog = document.querySelector("dialog");
+    const feedback = document.querySelector("#feedback");
+    if (dialog.showModal) {
+      contact.setAttribute("aria-haspopup", "dialog");
+      contact.addEventListener("click", event => {
+        event.preventDefault();
+        feedback.textContent = "";
+        dialog.showModal();
+      });
+    }
+
+    document.querySelector("#copy").addEventListener("click", async () => {
+      const address = document.querySelector("#address");
+      const english = document.documentElement.lang === "en";
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        feedback.textContent = english ? "Email address copied!" : "E-postadressen er kopiert!";
+      } catch {
+        window.getSelection().selectAllChildren(address);
+        feedback.textContent = english
+          ? "Copy the selected address manually."
+          : "Kopier den markerte adressen manuelt.";
+      }
+    });
   </script>
 </body>
 </html>
