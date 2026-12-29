@@ -7,135 +7,8 @@
   <meta name="description" content="Bruksvilkår for Deep Sea Match på Android. Read the rules for playing, earning rewards, saving progress and making future purchases.">
   <meta name="theme-color" content="#032047">
   <link rel="icon" href="assets/cat.svg" type="image/svg+xml">
-  <style>
-    @font-face {
-      font-family: "Lilita One";
-      src: url("assets/lilitaone.woff2") format("woff2");
-      font-display: swap;
-    }
-    @font-face {
-      font-family: Nunito;
-      src: url("assets/nunito.woff2") format("woff2");
-      font-weight: 500 1000;
-      font-display: swap;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #f6fbfc;
-      color: #19384c;
-      font: 500 1.125rem/1.6 Nunito, system-ui, sans-serif;
-      overflow-wrap: anywhere;
-    }
-    a { color: #045d79; text-underline-offset: .18em; font-weight: 800; }
-    a:hover { text-decoration-thickness: .14em; }
-    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-    .wrap { width: min(44rem, 89%); margin: auto; }
-    header {
-      position: absolute;
-      inset: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-block: 1.25rem;
-    }
-    header a { color: white; text-decoration: none; }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: .4em;
-      font: 1.55rem/1 "Lilita One", sans-serif;
-    }
-    .brand img { width: 1.5em; }
-    nav {
-      display: flex;
-      padding: 4px;
-      border-radius: 2rem;
-      background: #03244ce6;
-      border: 1px solid #ffffff66;
-    }
-    nav a {
-      padding: .52rem .95rem;
-      border-radius: inherit;
-      font: 900 .875rem/1.3 Nunito, system-ui, sans-serif;
-    }
-    nav a:hover { background: #ffffff24; }
-    nav a[aria-current] { color: #073668; background: white; }
-    nav a:focus-visible { outline-color: white; }
-    .hero {
-      color: white;
-      background: #032047;
-      background-image:
-        linear-gradient(90deg, #032047, #032047e0 30%, transparent 56%, transparent 90%, #032047),
-        linear-gradient(#03204755, transparent 35%),
-        url("assets/reef.webp");
-      background-repeat: no-repeat;
-      background-size: 48rem auto;
-      background-position: calc(50% + min(7rem, 10vw)) top;
-      padding: 7.75rem 0 3rem;
-    }
-    .game {
-      color: #7ef9ef;
-      font-size: .9rem;
-      font-weight: 1000;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: .3rem 0 .9rem;
-      font: clamp(2.6rem, 7vw, 4rem)/1.05 "Lilita One", system-ui, sans-serif;
-      text-shadow: 0 .04em #98eaff, 0 .09em #0867aa;
-    }
-    .date { font-size: .95rem; font-weight: 700; color: #e0f5ff; }
-    .content { padding-block: 2rem 3rem; counter-reset: section; }
-    h2 {
-      margin: 1.75rem 0 .5rem;
-      color: #082b50;
-      font-size: 1.4rem;
-      font-weight: 900;
-      line-height: 1.25;
-    }
-    h2::before {
-      counter-increment: section;
-      content: counter(section) ". ";
-      color: #087478;
-    }
-    p { margin: 0; }
-    p + p { margin-top: .75rem; }
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: .75rem;
-      margin-top: 2rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid #badbde;
-      font-size: 1rem;
-    }
-    @media (max-width: 42rem) {
-      header { padding-block: 1rem; }
-      .hero {
-        background-image:
-          linear-gradient(#032047 8%, transparent 39%, transparent 50%, #032047 88%),
-          linear-gradient(90deg, #032047, transparent 46%),
-          url("assets/reef.webp");
-        background-size: 100% 20rem, 32rem 20rem, 32rem auto;
-        background-position: right top;
-        background-position-y: top, top, 1.5rem;
-        padding: 12.5rem 0 1.75rem;
-      }
-      .content { font-size: 1.0625rem; padding-top: 1.5rem; }
-    }
-    @media print {
-      body { background: white; color: black; font-size: 11pt; }
-      header, footer { display: none; }
-      .hero { background: none; padding: 0; }
-      .hero, .game, .date { color: black; }
-      h1 { font-size: 22pt; text-shadow: none; }
-      h2 { font-size: 14pt; break-after: avoid; }
-      .wrap { width: 100%; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/legal.css">
+  <script src="assets/legal.js" defer></script>
 </head>
 <body>
   <header class="wrap">
@@ -164,7 +37,7 @@
         <p>Perler og skjell er virtuell valuta som du bare kan bruke i Deep Sea Match. Du kan ikke selge dem, overføre dem til andre spillere eller veksle dem inn i ekte penger.</p>
 
         <h2>Frivillige annonser</h2>
-        <p>Velger du <span lang="en">Free Pearls</span>, kan du se en video fra Google AdMob for å få perler. Tilgjengeligheten kan variere, og spillet har ventetider og daglige grenser for videobelønninger.</p>
+        <p>Velger du <span lang="en">Free Pearls</span>, kan du se en video fra Google AdMob for å få perler. Du får åtte perler per fullførte video, opptil tre ganger om dagen. Det er ikke alltid en video tilgjengelig.</p>
         <p>Hvis personvernvalgene dine tillater det, kan spillet laste inn en annonse før du velger å se den. Du kan endre valgene dine og trekke tilbake samtykke under <strong lang="en">Settings → Privacy options</strong> når dette valget er tilgjengelig.</p>
 
         <h2>Lokale lagringsdata</h2>
@@ -203,7 +76,7 @@
         <p>Pearls and shells are virtual currencies you can collect and spend only in Deep Sea Match. You may not sell them, transfer them to other players or exchange them for real money.</p>
 
         <h2>Optional ads</h2>
-        <p>If you select Free Pearls, you can watch a Google AdMob video to earn pearls. Video availability may vary, and the game applies waiting periods and daily limits to video rewards.</p>
+        <p>If you select Free Pearls, you can watch a Google AdMob video to earn pearls. You earn eight pearls per completed video, up to three times a day. Videos may not always be available.</p>
         <p>When your privacy choices allow it, the game may preload an ad before you decide to watch it. You can change your choices and withdraw consent under <strong>Settings → Privacy options</strong> when available.</p>
 
         <h2>Local save data</h2>
@@ -224,25 +97,5 @@
       </div>
     </article>
   </main>
-  <script>
-    function syncLanguage() {
-      const lang = location.hash === "#en" ? "en" : "nb";
-      document.documentElement.lang = lang;
-      for (const article of document.querySelectorAll("article")) {
-        article.hidden = article.lang !== lang;
-      }
-      for (const link of document.querySelectorAll("nav a")) {
-        if (link.lang === lang) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      }
-      document.querySelector(".brand").hash = lang;
-      document.title = document.querySelector("article:not([hidden]) h1").textContent + " | Deep Sea Match";
-    }
-    window.addEventListener("hashchange", () => {
-      syncLanguage();
-      window.scrollTo(0, 0);
-    });
-    syncLanguage();
-  </script>
 </body>
 </html>
