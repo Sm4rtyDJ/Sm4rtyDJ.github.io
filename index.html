@@ -266,9 +266,9 @@
 
   <footer>
     <a href="mailto:davijohns.ns@gmail.com">davijohns.ns@gmail.com</a>
-    <nav aria-label="Personvern / Privacy">
-      <a href="privacy.html" lang="nb">Personvernerklæring</a>
-      <a href="privacy.html#en" lang="en">Privacy policy</a>
+    <nav aria-label="Vilkår og personvern / Terms and privacy">
+      <a href="terms.html" data-en="Terms of use">Bruksvilkår</a>
+      <a href="privacy.html" data-en="Privacy policy">Personvernerklæring</a>
     </nav>
   </footer>
 
@@ -277,15 +277,26 @@
     const translations = document.querySelectorAll("[data-en]");
     for (const element of translations) element.dataset.nb = element.textContent;
 
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      for (const button of languages.querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", button.lang === lang);
+      }
+      for (const element of translations) element.textContent = element.dataset[lang];
+      for (const link of document.querySelectorAll("footer nav a")) {
+        link.hash = lang === "en" ? "en" : "";
+      }
+    }
+
     languages.hidden = false;
     for (const button of languages.querySelectorAll("button")) {
-      button.addEventListener("click", () => {
-        document.documentElement.lang = button.lang;
-        languages.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
-        button.setAttribute("aria-pressed", "true");
-        for (const element of translations) element.textContent = element.dataset[button.lang];
-      });
+      button.addEventListener("click", () => { location.hash = button.lang; });
     }
+    function syncLanguage() {
+      setLanguage(location.hash === "#en" ? "en" : "nb");
+    }
+    window.addEventListener("hashchange", syncLanguage);
+    syncLanguage();
 
     const contact = document.querySelector("main .contact");
     const dialog = document.querySelector("dialog");
